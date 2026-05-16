@@ -11,15 +11,5 @@
 - AtCoder
 
 ## Topics Covered
+- Patterns 
 - Arrays
-
-## Stats
-- Problems Solved: 
-- Current Focus:
-
-## Progress Tracker
-
-| Topic | Easy | Medium | Hard |
-|-------|------|--------|------|
-| Arrays |  |  |  |
-| Trees |  |  |  |
