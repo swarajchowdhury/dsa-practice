@@ -1,3 +1,4 @@
+//Strivers
 #include <stdio.h>
 
 void pattern(int n){
