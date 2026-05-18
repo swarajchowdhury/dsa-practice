@@ -1,7 +1,6 @@
 # DSA Practice Repository
 
 ## Languages
-- Python
 - C
 - Java
 
@@ -12,4 +11,4 @@
 
 ## Topics Covered
 - Patterns 
-- Arrays
+  
