@@ -1,0 +1,214 @@
+# Java Syntax Revision Note
+
+Quick reference for everyday Java syntax. Examples use standard Java conventions; records and arrow-style switch are available in modern Java (Java 16+ and Java 14+, respectively).
+
+## 1. File, class, and entry point
+
+```java
+package com.example;             // optional; first non-comment line
+
+import java.util.List;            // imports go after package
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}
+```
+
+- A public top-level class is normally in a file with the same name (`Main.java`).
+- Java is case-sensitive. Statements usually end with `;`; blocks use `{ }`.
+
+## 2. Variables and types
+
+```java
+int count = 3;
+long population = 8_000_000L;
+double price = 12.50;
+boolean ready = true;
+char initial = 'J';
+String name = "Ada";              // String is a reference type
+var message = "inferred locally"; // local variables only; initializer required
+final double TAX_RATE = 0.08;     // cannot be reassigned
+```
+
+Primitive types: `byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`. Reference types include classes, arrays, interfaces, and enums. Use `==` for primitive value comparison; use `.equals()` for object value comparison (for example, strings).
+
+## 3. Operators and expressions
+
+```java
+int sum = a + b;                  // + - * / %
+boolean inRange = n >= 0 && n < 10;
+boolean either = ready || forced;
+count++;                          // also --, +=, -=, *=, /=
+String label = (count == 1) ? "item" : "items";
+```
+
+`&&` and `||` short-circuit. `=` assigns; `==` compares. Parentheses help make precedence clear.
+
+## 4. Branching
+
+```java
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else {
+    grade = "Keep going";
+}
+
+switch (day) {
+    case "SATURDAY", "SUNDAY" -> kind = "weekend";
+    case "MONDAY" -> kind = "weekday";
+    default -> kind = "other";
+}
+```
+
+Classic `switch` uses `case ...:` and usually `break`; arrow cases do not fall through. A switch expression can return a value:
+
+```java
+int days = switch (month) {
+    case 2 -> 28;
+    case 4, 6, 9, 11 -> 30;
+    default -> 31;
+};
+```
+
+## 5. Loops
+
+```java
+for (int i = 0; i < 5; i++) { /* repeat with an index */ }
+
+while (condition) { /* check before each iteration */ }
+
+do { /* runs at least once */ } while (condition);
+
+for (String item : items) {       // enhanced for-each
+    System.out.println(item);
+}
+```
+
+`break` exits a loop; `continue` skips to its next iteration.
+
+## 6. Arrays and collections
+
+```java
+int[] scores = {90, 82, 77};
+scores[0] = 95;                    // indexes start at 0
+int first = scores[0];
+int length = scores.length;        // arrays use a field
+
+List<String> names = new ArrayList<>();
+names.add("Mina");
+String name = names.get(0);
+int size = names.size();           // collections use methods
+```
+
+Common interfaces: `List`, `Set`, `Map`. Example map access: `map.put(key, value)` and `map.get(key)`.
+
+## 7. Methods
+
+```java
+static int add(int left, int right) {
+    return left + right;
+}
+
+void greet(String name) {
+    System.out.println("Hello, " + name);
+}
+```
+
+Method shape: `[modifiers] returnType name(parameters) { ... }`. Use `void` when nothing is returned. Parameters have declared types; overloads share a name but have different parameter lists.
+
+## 8. Classes and objects
+
+```java
+class Point {
+    private final int x;
+    private int y;
+
+    Point(int x, int y) {          // constructor: no return type
+        this.x = x;
+        this.y = y;
+    }
+
+    int getX() { return x; }
+    void moveTo(int y) { this.y = y; }
+}
+
+Point point = new Point(2, 4);
+```
+
+- `this` refers to the current object; `new` constructs an object.
+- Encapsulation: keep fields private and expose behavior through methods.
+- `static` belongs to the class; instance members belong to each object.
+- Visibility: `public`, `protected`, package-private (no modifier), `private`.
+
+## 9. Inheritance, interfaces, and enums
+
+```java
+interface Drawable {
+    void draw();
+}
+
+class Circle extends Shape implements Drawable {
+    @Override
+    public void draw() { /* ... */ }
+}
+
+enum Status { NEW, RUNNING, DONE }
+```
+
+Java classes extend one class and can implement multiple interfaces. `@Override` asks the compiler to verify that a method overrides or implements a parent declaration.
+
+## 10. Exceptions and resources
+
+```java
+try {
+    String text = Files.readString(path);
+} catch (IOException e) {
+    System.err.println(e.getMessage());
+} finally {
+    // runs whether the try succeeds or fails
+}
+```
+
+Use try-with-resources to close `AutoCloseable` resources automatically:
+
+```java
+try (var reader = Files.newBufferedReader(path)) {
+    System.out.println(reader.readLine());
+} catch (IOException e) {
+    throw new UncheckedIOException(e);
+}
+```
+
+## 11. Generics and lambdas
+
+```java
+List<Integer> values = new ArrayList<>();
+values.add(10);                    // generics use reference types
+
+values.forEach(value -> System.out.println(value));
+values.sort((left, right) -> left.compareTo(right));
+```
+
+Generics provide compile-time type safety. Use wrapper types such as `Integer` in generic parameters; Java autoboxes between `int` and `Integer` when needed.
+
+## 12. Records and null
+
+```java
+record User(String name, int age) {}
+User user = new User("Kai", 20);
+System.out.println(user.name());
+```
+
+Records are concise data-carrier classes with final components. Reference variables can be `null`; calling a method through `null` causes `NullPointerException`. Check for null or use `Optional<T>` when absence is part of an API result.
+
+## Fast reminders
+
+- Strings use double quotes (`"text"`); `char` uses single quotes (`'x'`).
+- Array length is `.length`; string length is `.length()`; collection size is `.size()`.
+- `String` values are immutable; concatenate with `+` or use `StringBuilder` for repeated construction.
+- Use braces consistently, descriptive names, and `@Override` when implementing or overriding methods.
+- `public static void main(String[] args)` is the conventional application entry point.
