@@ -1,4 +1,4 @@
-This is my DSA practice repository
+DSA practice repository
 <br>
 Languages - C , Java 
 <br>
